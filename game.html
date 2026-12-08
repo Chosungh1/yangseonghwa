@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 집 양성화 진단</title>
+<meta name="description" content="옥탑·베란다를 올린 우리 집, 합법이 될 수 있을까요? 질문을 한 장씩 넘기며 1분 만에 확인하는 양성화 특별법 간이 진단.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="우리 집 옥탑·베란다, 합법이 될 수 있을까?">
+<meta property="og:description" content="질문 6장, 1분. 양성화 특별법 대상인지 바로 확인하세요. 신고 2026.12.17 ~ 2028.6.16 | 건축사 조성현">
+<meta name="theme-color" content="#9fd0ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* layout: one phone-width card on a sky; building drawing on top, question and big buttons below, one step per screen */
+:root{color-scheme:light;--sky1:#8fc6ff;--sky2:#e6f3ff;--ink:#15243d;--sub:#56657e;--card:#ffffff;--line:#d6deea;--navy:#17325f;--brick:#b5452f;--brick2:#8f3423;--hot:#f28a1e;
+--ok:#1c7a4a;--okbg:#e2f5e9;--warn:#96610a;--warnbg:#fcf1d5;--no:#a8322c;--nobg:#fbe5e2;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(var(--sky1),var(--sky2) 62%,#d9e3d2 62%,#c9d6c0);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;word-break:keep-all}
+main{max-width:460px;min-height:100%;margin:0 auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:12px}
+h1,h2{margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.bar{display:flex;align-items:center;gap:10px;min-height:40px}
+.bar .brand{font-size:13px;font-weight:700;color:var(--navy);flex:1}
+.bar #back{border:0;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;color:var(--navy)}
+.bar #back[hidden]{display:none}
+.prog{display:flex;gap:5px}
+.prog i{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.6);transition:background .25s}
+.prog i.on{background:var(--navy)}
+</style>
+<div class="bar"><span class="brand">건축사 조성현의 공간노트</span><button type="button" id="back" hidden>이전</button></div>
+<div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<style>
+.scene{height:240px;display:flex;align-items:flex-end;justify-content:center}
+.scene svg{width:100%;max-width:330px;height:240px;overflow:visible}
+.hot{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.78}to{opacity:1}}
+</style>
+<div class="scene" id="scene" role="img" aria-label="고른 내용에 따라 바뀌는 건물 그림"></div>
+
+<style>
+.card{background:var(--card);border-radius:22px;padding:22px 20px 22px;box-shadow:0 10px 30px rgba(23,50,95,.16);flex:1;display:flex;flex-direction:column;gap:12px}
+.card .step{font-size:14px;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums}
+.card h1{font-size:clamp(25px,7vw,31px);font-weight:900;line-height:1.3}
+.card h2{font-size:clamp(21px,5.8vw,25px);font-weight:900;line-height:1.35}
+.card p{margin:0;color:var(--sub)}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.opts button{border:2px solid var(--line);background:#f6f8fc;color:var(--ink);border-radius:14px;padding:14px 16px;min-height:56px;text-align:left;font-weight:700;font-size:17px;transition:transform .08s,border-color .15s,background .15s}
+.opts button small{display:block;font-weight:500;font-size:14px;color:var(--sub)}
+.opts button:active{transform:scale(.98)}
+.opts button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.opts button[aria-pressed="true"] small{color:#cfdbf1}
+.go{border:0;background:var(--hot);color:#231300;border-radius:14px;min-height:58px;font-weight:900;font-size:19px;margin-top:auto}
+.go:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{background:#eef3fb;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.verdict{border-radius:16px;padding:16px 16px 18px;border:2px solid var(--line)}
+.verdict .tag{display:inline-block;font-size:14px;font-weight:900;border-radius:999px;padding:4px 13px}
+.verdict ul{margin:10px 0 0;padding-left:19px;color:var(--ink)}
+.verdict li{margin:3px 0}
+.verdict.ok{background:var(--okbg);border-color:var(--ok)}.verdict.ok .tag{background:var(--ok);color:#fff}
+.verdict.warn{background:var(--warnbg);border-color:var(--warn)}.verdict.warn .tag{background:var(--warn);color:#fff}
+.verdict.no{background:var(--nobg);border-color:var(--no)}.verdict.no .tag{background:var(--no);color:#fff}
+.contact{display:flex;flex-direction:column;gap:8px}
+.contact a,.contact button{display:block;border:0;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;text-decoration:none;text-align:left;min-height:60px}
+.contact small{display:block;font-size:13px;color:#cfdbf1;font-weight:500}
+.contact strong{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.contact .ghost{background:#eef3fb;color:var(--navy)}.contact .ghost small{color:var(--sub)}
+#msg{min-height:1.5em;font-size:15px;color:var(--ok);font-weight:700}
+.fine{font-size:13px;color:var(--sub)}
+.again{border:0;background:none;color:var(--navy);font-weight:700;text-decoration:underline;padding:6px 0;align-self:flex-start}
+</style>
+<section class="card" id="card" aria-live="polite">
+  <span class="step">1분 · 무료 · 연락처 입력 없음</span>
+  <h1>우리 집 옥탑·베란다, 합법이 될 수 있을까요?</h1>
+  <p>12년 만에 양성화 특별법이 다시 시행됩니다. 질문 여섯 장을 넘기면 우리 집이 대상인지 바로 알 수 있습니다.</p>
+  <div class="chips"><span>신고 2026. 12. 17. 시작</span><span>2028. 6. 16. 마감</span></div>
+  <button type="button" class="go" id="start">시작하기</button>
+</section>
+
+</main>
+<script>
+(function(){
+  var st={type:null,viol:[],built:null,resi:null,area:null,land:null},step=-1;
+  var Q=[
+   {k:"type",t:"어떤 건물인가요?",h:"건축물대장의 용도를 기준으로 고르세요.",o:[["dasedae","다세대주택","흔히 빌라라고 부르는 건물"],["dagagu","다가구주택","주인 한 명, 여러 가구가 사는 건물"],["dandok","단독주택",""],["geunsaeng","상가주택·근린생활시설","1층 가게, 위층 집"],["apt","아파트·오피스텔",""],["unknown","모르겠어요",""]]},
+   {k:"viol",multi:1,t:"허가 없이 고친 곳은 어디인가요?",h:"해당하는 것을 모두 고르세요. 그림에 주황색으로 표시됩니다.",o:[["옥탑 증축","옥탑을 올렸어요",""],["베란다·발코니 확장","베란다·발코니를 넓혔어요",""],["방 쪼개기(가구 수 증가)","방을 나눠 가구를 늘렸어요",""],["용도 변경(상가를 집으로)","상가를 집으로 쓰고 있어요",""],["기타","그 밖의 다른 곳",""]]},
+   {k:"built",t:"그 부분은 언제 지어졌나요?",h:"사실상 완성되어 쓰기 시작한 때입니다.",o:[["before","2023년 12월 31일 이전",""],["after","2024년 이후",""],["unknown","모르겠어요",""]]},
+   {k:"resi",t:"건물의 절반 이상을 집으로 쓰나요?",h:"전체 면적 가운데 주거용으로 쓰는 비율입니다.",o:[["yes","네, 절반 이상",""],["no","아니요, 절반 미만",""],["unknown","모르겠어요",""]]},
+   {k:"area",t:"면적은 얼마나 되나요?",h:"",o:[]},
+   {k:"land",t:"건물이 선 땅은 누구 것인가요?",h:"신고하려면 땅의 소유권이나 사용할 권리를 증명해야 합니다.",o:[["own","내 땅이거나 사용 권리가 있어요",""],["other","남의 땅·국공유지에 걸쳐 있어요",""],["unknown","모르겠어요",""]]}
+  ];
+  var AREA={
+   dasedae:["한 세대의 전용면적이 기준입니다.",[["in","85㎡ 이하","약 25평까지"],["over","85㎡ 초과",""],["unknown","모르겠어요",""]]],
+   dagagu:["건물 전체 연면적이 기준입니다.",[["in","660㎡ 이하","약 200평까지"],["over","660㎡ 초과",""],["unknown","모르겠어요",""]]],
+   dandok:["건물 전체 연면적이 기준입니다.",[["in","165㎡ 이하","약 50평까지"],["mid","165㎡ 초과 330㎡ 이하","지역 조례에 따라 달라집니다"],["over","330㎡ 초과",""],["unknown","모르겠어요",""]]],
+   geunsaeng:["주거로 쓰는 부분에 따라 기준이 달라집니다.",[["unknown","건축사 확인이 필요해요","도면을 봐야 알 수 있습니다"]]],
+   unknown:["건물 유형에 따라 기준이 달라집니다.",[["unknown","모르겠어요",""]]],
+   apt:["아파트·오피스텔은 면적과 관계없이 결과를 확인하세요.",[["unknown","다음으로",""]]]
+  };
+  var L={type:{dasedae:"다세대주택",dagagu:"다가구주택",dandok:"단독주택",geunsaeng:"상가주택·근린생활시설",apt:"아파트·오피스텔",unknown:"모름"},built:{before:"2023.12.31 이전",after:"2024년 이후",unknown:"모름"},resi:{yes:"절반 이상 주거",no:"절반 미만",unknown:"모름"},land:{own:"본인 땅 또는 사용 권리 있음",other:"남의 땅·국공유지에 걸침",unknown:"모름"}};
+  function $(id){return document.getElementById(id)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+  /* building drawing */
+  function draw(){
+    var t=st.type||"dasedae",v=st.viol,W=300,G=228,s='';
+    var cfg={dasedae:[4,150,34,1],dagagu:[3,150,36,0],dandok:[2,130,38,0],geunsaeng:[3,150,36,0],apt:[7,120,24,0],unknown:[3,150,36,0]}[t];
+    var n=cfg[0],bw=cfg[1],fh=cfg[2],pil=cfg[3],x0=(W-bw)/2,top=G-n*fh-(pil?30:0);
+    function r(x,y,w,h,f,extra){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+(extra||'')+'/>'}
+    s+='<ellipse cx="62" cy="38" rx="34" ry="13" fill="#fff" opacity=".85"/><ellipse cx="238" cy="66" rx="28" ry="10" fill="#fff" opacity=".7"/>';
+    s+=r(0,G,W,12,"#9aa7a0");
+    if(pil){for(var p=0;p<4;p++)s+=r(x0+8+p*((bw-28)/3),G-30,12,30,"#c9c2b8");s+=r(x0,G-34,bw,6,"#d8d2c8")}
+    s+=r(x0,top,bw,n*fh,"var(--brick)",'rx="3"');
+    for(var f=0;f<n;f++){var y=top+f*fh;s+=r(x0,y,bw,3,"var(--brick2)");
+      var shop=(t==="geunsaeng"&&f===n-1);
+      if(shop){s+=r(x0+10,y+8,bw-20,fh-10,v.indexOf("용도 변경(상가를 집으로)")>=0?"var(--hot)":"#cfe6f7",'rx="2"'+(v.indexOf("용도 변경(상가를 집으로)")>=0?' class="hot"':''));s+=r(x0+4,y+3,bw-8,6,"#2f5d8f")}
+      else{var c=Math.max(2,Math.round(bw/48));for(var k=0;k<c;k++){var ww=(bw-16-(c-1)*8)/c;s+=r(x0+8+k*(ww+8),y+fh*.28,ww,fh*.46,"#e8f3fb",'rx="2"')}}
+    }
+    if(t==="dandok")s+='<polygon points="'+(x0-10)+','+top+' '+(W/2)+','+(top-38)+' '+(x0+bw+10)+','+top+'" fill="var(--brick2)"/>';
+    else s+=r(x0-4,top-6,bw+8,7,"#d8d2c8");
+    if(v.indexOf("용도 변경(상가를 집으로)")>=0&&t!=="geunsaeng")s+=r(x0+6,top+(n-1)*fh+7,bw-12,fh-9,"var(--hot)",'rx="3" class="hot" opacity=".9"');
+    if(v.indexOf("베란다·발코니 확장")>=0){var by=top+Math.max(0,n-3)*fh+5;s+=r(x0+bw-4,by,26,fh-9,"var(--hot)",'rx="3" class="hot"')+r(x0+bw+1,by+5,16,fh-21,"#ffd9a8",'rx="2"')}
+    if(v.indexOf("방 쪼개기(가구 수 증가)")>=0){var sy=top+Math.min(1,n-1)*fh;for(var d=1;d<4;d++)s+=r(x0+d*bw/4-2,sy+4,4,fh-5,"var(--hot)",'class="hot"')}
+    if(v.indexOf("옥탑 증축")>=0){var ry=(t==="dandok"?top-30:top-6)-30;s+=r(W/2-34,ry,68,30,"var(--hot)",'rx="3" class="hot"')+r(W/2-22,ry+8,18,13,"#ffd9a8",'rx="2"')+r(W/2+6,ry+8,18,13,"#ffd9a8",'rx="2"')}
+    if(v.indexOf("기타")>=0)s+='<circle cx="'+(x0-18)+'" cy="'+(G-26)+'" r="13" fill="var(--hot)" class="hot"/><text x="'+(x0-18)+'" y="'+(G-20)+'" text-anchor="middle" font-size="18" font-weight="900" fill="#231300">!</text>';
+    if(t==="unknown")s+='<text x="'+(W/2)+'" y="'+(top-14)+'" text-anchor="middle" font-size="34" font-weight="900" fill="var(--navy)">?</text>';
+    $("scene").innerHTML='<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+  }
+
+  function judge(){
+    var no=[],chk=[],ok=[];
+    if(st.type==="apt")no.push("아파트·오피스텔은 이번 특별법의 대상 유형(다세대·다가구·단독주택)이 아닙니다.");
+    if(st.built==="after")no.push("2023년 12월 31일까지 사실상 완공된 건축물만 대상입니다.");
+    if(st.resi==="no")no.push("연면적의 절반 이상을 주거용으로 쓰는 건축물만 대상입니다.");
+    if(st.area==="over")no.push("면적이 건물 유형별 기준을 넘습니다.");
+    if(st.type==="geunsaeng")chk.push("상가주택은 주거로 쓰는 부분에 따라 포함될 수 있어 도면 확인이 필요합니다.");
+    if(st.type==="unknown")chk.push("건축물대장으로 건물 유형부터 확인해야 합니다.");
+    if(st.built==="unknown")chk.push("완공 시점을 항공사진, 과세 자료로 확인해야 합니다.");
+    if(st.resi==="unknown")chk.push("주거용 면적 비율을 도면으로 확인해야 합니다.");
+    if(st.area==="unknown"&&["dasedae","dagagu","dandok"].indexOf(st.type)>=0)chk.push("면적을 건축물대장과 실측으로 확인해야 합니다.");
+    if(st.area==="mid")chk.push("단독주택 165㎡ 초과 330㎡ 이하는 해당 지자체 조례가 허용해야 대상입니다.");
+    if(st.land==="other")chk.push("땅의 소유권이나 사용 권리를 증명할 수 있어야 신고할 수 있습니다.");
+    if(st.land==="unknown")chk.push("대지 경계와 권리 관계를 확인해야 합니다.");
+    if(st.built==="before")ok.push("완공 시점 기준을 충족합니다.");
+    if(st.resi==="yes")ok.push("주거용 비율 기준을 충족합니다.");
+    if(st.area==="in")ok.push("면적 기준 안에 있습니다.");
+    if(st.land==="own")ok.push("대지 권리 요건을 갖춘 것으로 보입니다.");
+    if(no.length)return{c:"no",tag:"대상 아님 가능성",t:"이번 특별법의 대상이 아닐 가능성이 큽니다.",li:no,n:"예외나 다른 합법화 방법이 있을 수 있습니다. 포기하기 전에 한 번 문의해 보세요."};
+    if(chk.length)return{c:"warn",tag:"추가 확인 필요",t:"대상일 수 있습니다. 몇 가지를 더 확인해야 합니다.",li:chk,n:"고른 내용을 알려 주시면 건축사가 확인해 드립니다."};
+    return{c:"ok",tag:"대상 가능성 높음",t:"양성화 대상일 가능성이 높습니다.",li:ok,n:"구조 안전, 제외 구역 등은 현장과 서류로 최종 확인합니다."};
+  }
+  function dday(){
+    var now=new Date(),a=new Date(2026,11,17),b=new Date(2028,5,16),d=function(x){return Math.ceil((x-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)};
+    if(d(a)>0)return "신고 시작까지 "+d(a)+"일";if(d(b)>=0)return "신고 마감까지 "+d(b)+"일";return "신고 기간이 끝났습니다";
+  }
+  function areaLabel(){var a=AREA[st.type];if(!a)return "미응답";for(var i=0;i<a[1].length;i++)if(a[1][i][0]===st.area)return a[1][i][1];return "미응답"}
+  function summary(j){return ["[양성화 대상 확인 문의]","건물 유형: "+(L.type[st.type]||"미응답"),"위반 내용: "+(st.viol.length?st.viol.join(", "):"미응답"),"완공 시점: "+(L.built[st.built]||"미응답"),"주거 비율: "+(L.resi[st.resi]||"미응답"),"면적: "+areaLabel(),"대지: "+(L.land[st.land]||"미응답"),"간이 결과: "+j.tag,"건물 주소: ","연락 가능한 시간: "].join("\n")}
+
+  function progress(){var b=$("prog").children;for(var i=0;i<b.length;i++)b[i].className=(i<=step&&step<Q.length)||step>=Q.length?"on":"";$("back").hidden=step<0}
+  function show(){
+    var card=$("card");card.innerHTML="";progress();draw();
+    if(step<0){location.reload();return}
+    if(step>=Q.length){result(card);return}
+    var q=Q[step],opts=q.o,hint=q.h;
+    if(q.k==="area"){var a=AREA[st.type||"unknown"];hint=a[0];opts=a[1]}
+    card.appendChild(el("span","step",(step+1)+" / "+Q.length));
+    card.appendChild(el("h2",null,q.t));if(hint)card.appendChild(el("p",null,hint));
+    var box=el("div","opts");
+    opts.forEach(function(o){var b=el("button");b.type="button";b.appendChild(document.createTextNode(o[1]));if(o[2])b.appendChild(el("small",null,o[2]));
+      var on=q.multi?st.viol.indexOf(o[0])>=0:st[q.k]===o[0];b.setAttribute("aria-pressed",on?"true":"false");
+      b.addEventListener("click",function(){
+        if(q.multi){var i=st.viol.indexOf(o[0]);if(i<0)st.viol.push(o[0]);else st.viol.splice(i,1);b.setAttribute("aria-pressed",i<0?"true":"false");draw();next.disabled=!st.viol.length}
+        else{if(q.k==="type"&&st.type!==o[0])st.area=null;st[q.k]=o[0];box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw();setTimeout(function(){step++;show()},260)}
+      });box.appendChild(b)});
+    card.appendChild(box);
+    if(q.multi){var next=el("button","go","다음");next.type="button";next.disabled=!st.viol.length;next.addEventListener("click",function(){step++;show()});card.appendChild(next)}
+    card.querySelector("h2").setAttribute("tabindex","-1");card.querySelector("h2").focus({preventScroll:true});window.scrollTo(0,0);
+  }
+  function result(card){
+    var j=judge();
+    card.appendChild(el("span","step","진단 결과"));
+    var v=el("div","verdict "+j.c);v.appendChild(el("span","tag",j.tag));var h=el("h2",null,j.t);h.style.marginTop="8px";v.appendChild(h);
+    var ul=el("ul");j.li.forEach(function(t){ul.appendChild(el("li",null,t))});v.appendChild(ul);card.appendChild(v);
+    card.appendChild(el("p",null,j.n));
+    var ch=el("div","chips");ch.appendChild(el("span",null,dday()));ch.appendChild(el("span",null,"마감 2028. 6. 16."));card.appendChild(ch);
+    var c=el("div","contact");
+    c.innerHTML='<a href="tel:0317733311"><small>건축사에게 전화로 문의</small><strong>031-773-3311</strong></a><a href="mailto:cho-arc@daum.net"><small>이메일로 문의</small><strong>cho-arc@daum.net</strong></a>';
+    var cp=el("button","ghost");cp.type="button";cp.innerHTML='<small>문자·카카오톡·이메일에 붙여 넣기</small><strong>내 답변 복사하기</strong>';
+    cp.addEventListener("click",function(){var m=$("msg");function ok(){m.textContent="복사했습니다. 건물 주소를 적어 보내 주세요."}function ng(){m.textContent="복사가 막혀 있습니다. 전화로 문의해 주세요."}try{navigator.clipboard.writeText(summary(j)).then(ok,ng)}catch(e){ng()}});
+    c.appendChild(cp);card.appendChild(c);
+    var m=el("p");m.id="msg";m.setAttribute("role","status");card.appendChild(m);
+    card.appendChild(el("p","fine","화면을 캡처해 가족에게 보내 주세요. 「특정건축물 정리에 관한 특별조치법」(법률 제21820호)의 공개된 기준으로 만든 간이 진단이며 법적 판정이 아닙니다. 건축사 조성현 · 조성현미디어랩&건축사사무소"));
+    var ag=el("button","again","처음부터 다시 하기");ag.type="button";ag.addEventListener("click",function(){st={type:null,viol:[],built:null,resi:null,area:null,land:null};step=0;show()});card.appendChild(ag);
+    window.scrollTo(0,0);
+  }
+  $("start").addEventListener("click",function(){step=0;show()});
+  $("back").addEventListener("click",function(){if(step<=0){step=-1;location.reload()}else{step--;show()}});
+  st.viol=["옥탑 증축","베란다·발코니 확장"];draw();st.viol=[];
+})();
+</script>
+</body>
+</html>
