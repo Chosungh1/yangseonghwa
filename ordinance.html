@@ -135,7 +135,7 @@ function show(k){
   if(d){r.className="res "+(d.st==="공포"?"ok":"wait");
     r.innerHTML='<span class="tag">'+(d.st==="공포"?"조례 공포":"의회 통과 · 공포 대기")+'</span><h3>'+k+'</h3><dl><dt>날짜</dt><dd>'+d.date+'</dd><dt>단독주택</dt><dd>'+d.area+'</dd><dt>주차장</dt><dd>'+d.park+'</dd><dt>근거</dt><dd>'+(d.url?'<a href="'+d.url+'" target="_blank" rel="noopener">'+d.no+'</a>':d.no)+'</dd></dl>';
   }else{r.className="res";
-    r.innerHTML='<span class="tag">아직 조례 없음</span><h3>'+k+'</h3><p>아직 공포된 양성화 조례를 찾지 못했습니다. 지금은 법 기본 기준이 적용됩니다.</p><dl><dt>단독주택</dt><dd>연면적 165㎡ 이하</dd><dt>주차장</dt><dd>법 기준 (세대 수를 늘렸거나 근생을 주택으로 쓴 경우 설치 또는 비용 납부)</dd></dl><p style="margin:10px 0 0;font-size:15px">165~330㎡ 단독주택이나 주차장이 걸리는 건물은 조례가 나온 뒤 신고하는 것이 유리할 수 있습니다. 신고 기간은 2028년 6월 16일까지입니다.</p>';
+    r.innerHTML='<span class="tag">아직 조례 없음</span><h3>'+k+'</h3><p>아직 공포된 양성화 조례를 찾지 못했습니다. 지금은 법 기본 기준이 적용됩니다.</p><dl><dt>단독주택</dt><dd>연면적 165㎡ 이하</dd><dt>주차장</dt><dd>법 기준 (세대 수를 늘렸거나 근생을 주택으로 쓴 경우 설치 또는 비용 납부)</dd></dl>'+((window.ORD_NOTES||{})[k.split(" ")[0]]?'<p style="margin:10px 0 0;font-size:15px;font-weight:700">'+window.ORD_NOTES[k.split(" ")[0]]+'</p>':'')+'<p style="margin:10px 0 0;font-size:15px">165~330㎡ 단독주택이나 주차장이 걸리는 건물은 조례가 나온 뒤 신고하는 것이 유리할 수 있습니다. 신고 기간은 2028년 6월 16일까지입니다.</p>';
   }
   r.scrollIntoView({behavior:"smooth",block:"nearest"});
 }

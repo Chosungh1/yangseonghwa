@@ -238,7 +238,7 @@ button{font:inherit}
   $("region").addEventListener("change",onReg);$("region").addEventListener("blur",onReg);
   $("region").addEventListener("keydown",function(e){if(e.key==="Enter")onReg()});
   function onReg(){var k=matchRegion($("region").value),m=$("regionMsg");st.region=k;
-    if(k){$("region").value=k;var d=ORD[k];m.innerHTML=d?(d.st==="공포"?"✔ 조례 공포 ("+d.date+")":"◔ 의회 통과, 공포 대기")+' · <a href="ordinance.html" style="color:var(--navy)">조례 현황</a>':"아직 조례 없음 · 법 기본 기준 적용"}
+    if(k){$("region").value=k;var d=ORD[k];m.innerHTML=d?(d.st==="공포"?"✔ 조례 공포 ("+d.date+")":"◔ 의회 통과, 공포 대기")+' · <a href="ordinance.html" style="color:var(--navy)">조례 현황</a>':"아직 조례 없음 · 법 기본 기준 적용"+(((window.ORD_NOTES||{})[k.split(" ")[0]])?" · "+window.ORD_NOTES[k.split(" ")[0]]:"")}
     else m.textContent=$("region").value?"목록에서 시·군·구를 골라 주세요.":"";render()}
   $("insta").addEventListener("click",function(){
     var t=summary(),m=$("copied");
