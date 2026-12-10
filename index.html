@@ -127,7 +127,6 @@ button{font:inherit}
   <div class="contact">
     <a href="https://pf.kakao.com/_pesxmX/chat" target="_blank" rel="noopener" class="kakao" id="kakao"><small>고른 내용이 자동 복사됩니다 · 채팅창에 붙여 넣기</small><strong>카카오톡으로 문의하기</strong></a>
     <a href="https://ig.me/m/csh_architects_n_associates" target="_blank" rel="noopener" class="insta" id="insta"><small>고른 내용이 자동 복사됩니다 · DM에 붙여 넣기</small><strong>인스타그램 DM 보내기</strong></a>
-    <a href="tel:0317733311"><small>전화 문의</small><strong>031-773-3311</strong></a>
     <a href="mailto:cho-arc@daum.net"><small>이메일 문의</small><strong>cho-arc@daum.net</strong></a>
     <button type="button" id="copy"><small>문자·이메일에 붙여 넣기</small><strong>내 답변 복사하기</strong></button>
   </div>
@@ -168,7 +167,7 @@ button{font:inherit}
   <ul>
     <li>「특정건축물 정리에 관한 특별조치법」(법률 제21820호)에 공개된 대상 기준으로 만든 간이 확인입니다. 법적 효력이 있는 판정이 아닙니다.</li>
     <li>실제 사용승인에는 제외 구역 해당 여부, 구조 안전, 방화·위생, 도로 기준, 지자체 조례, 건축위원회 심의가 더 적용됩니다.</li>
-    <li>건축사 조성현 · 조성현미디어랩&amp;건축사사무소</li>
+    <li>건축사 조성현 · 조성현미디어랩&amp;건축사사무소 · 전화 031-773-3311</li>
   </ul>
 </footer>
 
@@ -262,7 +261,7 @@ button{font:inherit}
   $("copy").addEventListener("click",function(){
     var t=summary(),m=$("copied");
     function done(){m.textContent="복사했습니다. 문자나 이메일에 붙여 넣고 건물 주소를 적어 보내 주세요."}
-    function fail(){m.textContent="복사가 막혀 있습니다. 전화 031-773-3311 로 문의해 주세요."}
+    function fail(){m.textContent="복사가 막혀 있습니다. 카카오톡 채팅창에 건물 주소와 위반 내용을 직접 적어 보내 주세요."}
     try{navigator.clipboard.writeText(t).then(done,fail)}catch(e){fail()}
   });
   var REG=window.ORD_REGIONS||[],dl=$("regions");REG.forEach(function(k){var o=document.createElement("option");o.value=k;dl.appendChild(o)});
