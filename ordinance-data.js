@@ -1,5 +1,5 @@
 /* 양성화 조례 현황 데이터: 이 파일만 고치면 두 페이지에 함께 반영됩니다 */
-window.ORD_UPDATED="2026. 12. 11.";
+window.ORD_UPDATED="2026. 12. 12.";
 window.ORD_DATA=[
 {
 "k": "충남 부여군",
@@ -63,6 +63,15 @@ window.ORD_DATA=[
 "area": "단독주택 330㎡ 이하로 확대",
 "park": "주차장 설치 대수를 절반으로 완화",
 "url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2192175"
+},
+{
+"k": "충남 금산군",
+"st": "공포",
+"date": "2026. 12. 10.",
+"no": "금산군 특정건축물 정리에 관한 특별조치 조례 (제2676호)",
+"area": "단독주택 330㎡ 이하로 확대",
+"park": "주차장 설치 대수를 절반으로 완화 (설치비용 납부 시 토지가액 10% 기준 산정)",
+"url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2193331"
 },
 {
 "k": "경기 양평군",
