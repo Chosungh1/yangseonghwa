@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){var q=location.search,t=/(^|[?&])dark\b/.test(q)?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(t==='dark'&&/^(\.\/|[a-z-]+\.html)/.test(h)&&h.indexOf('?')<0)a.setAttribute('href',h.replace(/(#.*)?$/,'?'+t+'$1'));});});})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 동네 양성화 조례 현황</title>
 
@@ -9,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="우리 동네 양성화 조례, 나왔을까요?">
 <meta property="og:description" content="주소만 넣으면 우리 지역 양성화 조례 현황을 확인합니다. 국가법령정보센터 원문 기준 | 건축사 조성현">
-<meta name="theme-color" content="#16305c">
+<meta name="theme-color" content="#f3f5f9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -26,9 +28,33 @@ h1,h2{text-wrap:balance;margin:0}
 button{font:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav>div{max-width:680px;margin:0 auto;padding:0 18px;height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav b{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.nav nav{display:flex;gap:14px;white-space:nowrap}
+.nav a{font-size:13px;color:var(--sub);text-decoration:none;font-weight:500}
+.nav a[aria-current="page"]{color:var(--ink);font-weight:700}
+@media (max-width:380px){.nav b{font-size:14px}.nav nav{gap:10px}.nav a{font-size:12px}}
+.flow{list-style:none;margin:0;padding:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.flow li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:13px 0;position:relative}
+.flow li:not(.sep):not(:last-child)::after{content:"";position:absolute;left:16px;top:calc(50% + 19px);height:calc(100% - 38px);width:2px;background:var(--line)}
+.flow .fn{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--card);display:grid;place-items:center;font-weight:900;font-size:16px}
+.flow li.f0 .fn{background:var(--ok)}
+.flow b{display:block;font-size:17px;line-height:1.3}
+.flow small{display:block;color:var(--sub);font-size:14px;line-height:1.45;margin-top:2px}
+.flow em{font-style:normal;font-weight:900;font-size:16px;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
+.flow li.f0 em{color:var(--ok)}
+.flow li.sep{display:block;padding:7px 0;text-align:center;font-size:13px;font-weight:700;color:var(--sub);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.flowtitle{font-size:20px;font-weight:900;margin:0 0 10px}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="v2.css">
+<script src="v2.js" defer></script>
 </head>
 <body>
+<header class="nav"><div><b>건축사 조성현의 공간노트</b><nav><a href="./">1분 확인</a><a href="ordinance.html" aria-current="page">우리 동네 조례</a><a href="https://pf.kakao.com/_pesxmX/chat" target="_blank" rel="noopener">문의</a></nav></div></header>
+
 <main>
 <style>
 .top .brand{font-size:14px;font-weight:700;color:var(--navy)}
@@ -53,7 +79,13 @@ button{font:inherit}
 .map{width:100%;height:auto;display:block}
 .map path{fill:#dfe4ec;stroke:#fff;stroke-width:.4;cursor:pointer}
 .map path.p{fill:var(--ok)}.map path.w{fill:#e9a23b}.map path.e{fill:#f6d9a6}.map path.sel{stroke:var(--accent);stroke-width:1.6}
-@media (prefers-color-scheme:dark){.map path{fill:#2a3854;stroke:#0f1828}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .map path:not(.p):not(.w):not(.e){fill:#2a3854;stroke:#0f1828}}
+:root[data-theme="dark"] .map path:not(.p):not(.w):not(.e){fill:#2a3854;stroke:#0f1828}
+.seoulbox{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.seoulbox h3{font-size:16px;margin:0 0 6px}
+.seoulbox p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.map text{font-size:5.2px;fill:#5d6b82;pointer-events:none;text-anchor:middle}
+:root[data-theme="dark"] .map text{fill:#a3b0c7}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
@@ -67,7 +99,6 @@ td.n{white-space:nowrap;font-weight:700}
 .fine{font-size:14px;color:var(--sub)}.fine ul{margin:0;padding-left:18px}
 </style>
 <header class="top">
-  <div class="brand">건축사 조성현의 공간노트</div>
   <h1>우리 동네 <em>양성화 조례</em>, 나왔을까요?</h1>
   <p>단독주택 330㎡ 확대와 주차장 완화는 시·군·구 조례로 정합니다. 주소를 넣으면 우리 지역 현황을 바로 보여 드립니다.</p>
 </header>
@@ -86,6 +117,8 @@ td.n{white-space:nowrap;font-weight:700}
 <section class="box">
   <h2>전국 지도</h2>
   <svg class="map" id="map" viewBox="0 0 W H" role="img" aria-label="시군구별 양성화 조례 현황 지도"></svg>
+  <div class="seoulbox"><h3>서울 확대</h3><p>서울 25개 구는 지도가 작아 따로 크게 보여 드립니다. 구를 누르면 현황이 나옵니다.</p>
+  <svg class="map" id="mapSeoul" viewBox="0 0 10 10" role="img" aria-label="서울 25개 구 양성화 조례 현황 지도"></svg></div>
   <div class="legend"><span><i style="background:var(--ok)"></i>조례 공포</span><span><i style="background:#e9a23b"></i>의회 통과·공포 대기</span><span><i style="background:#f6d9a6"></i>입법예고·지자체 발표 (조례안)</span><span><i style="background:#dfe4ec"></i>아직 없음 (법 기본 기준)</span></div>
 </section>
 
@@ -138,6 +171,15 @@ MAP.f.forEach(function(f){
   svg.appendChild(p);(paths[k]=paths[k]||[]).push(p);names[k]=1;
 });
 var ALL=Object.keys(names);
+(function(){var sv=$("mapSeoul");if(!sv)return;var NS="http://www.w3.org/2000/svg",g=document.createElementNS(NS,"g");sv.appendChild(g);var lbl=[];
+MAP.f.forEach(function(f){if(f.s!=="서울")return;var k=keyOf(f.s,f.n),d=byKey[k];
+  var p=document.createElementNS(NS,"path");p.setAttribute("d",f.d);if(d)p.setAttribute("class",cls(d));
+  var t=document.createElementNS(NS,"title");t.textContent=k+(d?" · "+lab(d):" · 아직 조례 없음");p.appendChild(t);
+  p.addEventListener("click",function(){show(k)});g.appendChild(p);(paths[k]=paths[k]||[]).push(p);lbl.push([p,f.n]);});
+requestAnimationFrame(function(){var b=g.getBBox();if(!b.width)return;var m=b.width*0.03;sv.setAttribute("viewBox",(b.x-m)+" "+(b.y-m)+" "+(b.width+2*m)+" "+(b.height+2*m));
+  var fs=b.width/34;g.querySelectorAll("path").forEach(function(p){p.style.strokeWidth=(b.width/300)+"px"});
+  lbl.forEach(function(a){var bb=a[0].getBBox(),t=document.createElementNS(NS,"text");t.setAttribute("x",bb.x+bb.width/2);t.setAttribute("y",bb.y+bb.height/2+fs/3);t.style.fontSize=fs+"px";t.textContent=a[1];g.appendChild(t);});});
+})();
 function show(k){
   Object.keys(paths).forEach(function(x){paths[x].forEach(function(p){p.classList.toggle("sel",x===k)})});
   var d=byKey[k],r=$("res");r.hidden=false;
