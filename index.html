@@ -288,6 +288,7 @@ button{font:inherit}
     if(pre&&st.area!=="mid")info.push("참고 · "+st.region+": "+preTxt+". 조례는 단독주택 면적과 주차장 기준에 영향을 주며, "+preTail);
     if(st.area==="mid"){
       if(R&&R.st==="공포"&&/330/.test(R.area))ok.push(st.region+" 조례로 단독주택 330㎡까지 대상입니다.");
+      else if(R&&R.st==="공포")chk.push(st.region+" 조례에는 단독주택 면적 확대(330㎡)가 없어 지금은 165㎡ 기준입니다.");
       else if(pre)chk.push(st.region+": "+preTxt+" (단독주택 330㎡ 이하 예정). 지금은 165㎡ 기준이며, "+preTail);
       else if(st.region)chk.push(st.region+"은(는) 아직 조례가 없어 지금은 165㎡ 기준입니다. 조례가 나온 뒤 신고하는 것이 유리합니다.");
       else chk.push("단독주택 165㎡ 초과 330㎡ 이하는 해당 지자체 조례가 허용해야 대상입니다. 8번에서 지역을 고르면 바로 확인됩니다.");
